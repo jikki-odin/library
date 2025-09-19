@@ -1,19 +1,16 @@
 let library = [];
 
-function Book(author, title, numPages, read) {
-  if (!new.target) {
-    throw Error("You must use the 'new' operator to call this constructor");
+class Book {
+  id = crypto.randomUUID();
+
+  constructor(title, author, numPages, read) {
+    this.title = title;
+    this.author = author;
+    this.numPages = numPages;
+    this.read = read;
   }
-  this.id = crypto.randomUUID();
-  this.author = author;
-  this.title = title;
-  this.numPages = numPages;
-  this.read = read;
-  this.print = () =>
-    `${this.title} by ${this.author} (${numPages}pg, ${
-      this.read ? "Read" : "Not read"
-    })`;
-  this.getHtml = () => {
+
+  getHtml() {
     const newBookElement = document.createElement("div");
     newBookElement.dataset.id = this.id;
     newBookElement.classList.add("book");
@@ -54,12 +51,12 @@ function Book(author, title, numPages, read) {
     }
 
     return newBookElement;
-  };
-}
+  }
 
-Book.prototype.markRead = function () {
-  this.read = true;
-};
+  markRead() {
+    this.read = true;
+  }
+}
 
 function addBook(formData) {
   const author = formData.get("author");
