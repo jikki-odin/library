@@ -107,6 +107,36 @@ function closeNewBookModal() {
   dialog.close();
 }
 
+const title = document.getElementById("title");
+const author = document.getElementById("author");
+const numPages = document.getElementById("numPages");
+
+title.addEventListener("invalid", (event) => {
+  if (title.validity.valueMissing) {
+    title.setCustomValidity("Title must be included!");
+  }
+});
+
+author.addEventListener("invalid", (event) => {
+  if (author.validity.valueMissing) {
+    author.setCustomValidity("Author must be included!");
+  }
+});
+
+numPages.addEventListener("invalid", (event) => {
+  if (numPages.validity.badInput) {
+    numPages.setCustomValidity("Please provide a numeric page count!");
+  } else if (numPages.validity.valueMissing) {
+    numPages.setCustomValidity("Page count must be included!");
+  }
+});
+
+[title, author, numPages].forEach((element) => {
+  element.addEventListener("input", (event) => {
+    element.setCustomValidity("");
+  });
+});
+
 const dialog = document.querySelector("#newBookModal");
 const newBookButton = document.querySelector("#newBookModalBtn");
 newBookButton.addEventListener("click", openNewBookModal);
